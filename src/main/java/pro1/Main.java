@@ -18,12 +18,17 @@ public class Main {
         Path cesta = Paths.get("participants.txt");
         try {
             List<String> lines = Files.readAllLines(cesta);
+            int pocetRadku = 0;
+            for (String line : lines){
+                pocetRadku++;
+            }
             Collections.reverse(lines);
             for (String line : lines) {
                 String jmeno = line.substring(0, line.indexOf(","));
                 String rokNarozeni = line.substring(line.indexOf(",") + 1 );
                 int rokNarozeniInt = Integer.parseInt(rokNarozeni);
-                System.out.println(jmeno + " - Věk: " + (2026-rokNarozeniInt));
+                System.out.println(pocetRadku + ". " + jmeno + " - Věk: " + (2026-rokNarozeniInt));
+                pocetRadku--;
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
