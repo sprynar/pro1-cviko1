@@ -1,17 +1,32 @@
 package pro1;
 
+import java.util.Collections;
+import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.io.IOException;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
         // to see how IntelliJ IDEA suggests fixing it.
-        System.out.println("Hello and welcome!");
+        System.out.println("dobr der!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println(i + ". ahoj ahoj ahoj");
+        Path cesta = Paths.get("participants.txt");
+        try {
+            List<String> lines = Files.readAllLines(cesta);
+            Collections.reverse(lines);
+            for (String line : lines) {
+                String jmeno = line.substring(0, line.indexOf(","));
+                String rokNarozeni = line.substring(line.indexOf(",") + 1 );
+                int rokNarozeniInt = Integer.parseInt(rokNarozeni);
+                System.out.println(jmeno + " -  Věk: " + (2026-rokNarozeniInt));
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 }
