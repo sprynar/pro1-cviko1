@@ -23,7 +23,7 @@ public class Main {
                 String jmeno = line.substring(0, line.indexOf(","));
                 String rokNarozeni = line.substring(line.indexOf(",") + 1 );
                 int rokNarozeniInt = Integer.parseInt(rokNarozeni);
-                System.out.println(jmeno + " -  Věk: " + (2026-rokNarozeniInt));
+                System.out.println(jmeno + " - Věk: " + (2026-rokNarozeniInt));
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
