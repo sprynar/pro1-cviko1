@@ -1,5 +1,6 @@
 package pro1;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.nio.file.Files;
@@ -7,29 +8,48 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.io.IOException;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+class Participant {
+    private String name;
+    private int birthYear;
+
+    public Participant(String line) {
+        String[] parts = line.split(",");
+        this.name = parts[0].trim();
+        this.birthYear = Integer.parseInt(parts[1].trim());
+    }
+
+    public int getAge(int currentYear) {
+        return currentYear - birthYear;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
         System.out.println("dobr der!");
 
         Path cesta = Paths.get("participants.txt");
         try {
             List<String> lines = Files.readAllLines(cesta);
-            int pocetRadku = 0;
-            for (String line : lines){
-                pocetRadku++;
-            }
-            Collections.reverse(lines);
+            List<Participant> participants = new ArrayList<>();
+
             for (String line : lines) {
-                String jmeno = line.substring(0, line.indexOf(","));
-                String rokNarozeni = line.substring(line.indexOf(",") + 1 );
-                int rokNarozeniInt = Integer.parseInt(rokNarozeni);
-                System.out.println(pocetRadku + ". " + jmeno + " - Věk: " + (2026-rokNarozeniInt));
-                pocetRadku--;
+                participants.add(new Participant(line));
             }
+
+            Collections.reverse(participants);
+
+            int currentYear = 2026;
+            int displayIndex = participants.size();
+
+            for (Participant p : participants) {
+                System.out.println(displayIndex + ". " + p.getName() + " - Věk: " + p.getAge(currentYear));
+                displayIndex--;
+            }
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
